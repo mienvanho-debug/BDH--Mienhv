@@ -1,0 +1,5 @@
+# Kho này công khai: không bao giờ đưa data khách lên đây
+*.json
+*.xlsx
+*.xls
+*.csv

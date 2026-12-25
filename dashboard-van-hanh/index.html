@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Vận hành data khách hàng</title>
+<meta name="claude:search" content="Bảng điều hành data khách hàng cho đội bán internet, truyền hình và camera. Quản lý chia lô khách cho nhân sự, nhân sự gọi và ghi trạng thái, ghi chú, ngày hẹn; trang tự tính tiến độ theo ngày, tháng, tỉnh, khu vực và người. Nút chọn tỉnh ở đầu trang áp dụng cho mọi phần. Có xuất và nhập Excel. Còn gọi là CRM, dashboard sales, bảng theo dõi khách.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c172b);--ink:light-dark(#10264d,#eef3fc);--soft:light-dark(#4c5b78,#afbedb);--line:light-dark(#d3dae7,#2b4068);--field:light-dark(#fff,#14233f);--tint:light-dark(#eef2f9,#14233f);--go:#c94a06;--hot:light-dark(#c94a06,#ff9a57);--bar:light-dark(#2f5597,#86a9e8);--head:#10264d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:14px 0}
+h1{font-size:22px;margin:0;line-height:1.2;flex:1 1 240px}h2{font-size:21px;margin:34px 0 10px;line-height:1.25}h3{font-size:17px;margin:20px 0 6px}
+header label{font-size:14px;display:flex;align-items:center;gap:8px}header .hd{color:#fff;font-size:14px;font-weight:600;padding:12px 0}
+nav{display:flex;gap:4px;flex:1 0 100%}
+nav a{color:#d5e0f5;text-decoration:none;padding:11px 14px;border-bottom:4px solid transparent;white-space:nowrap;font-weight:600;flex:none}nav svg{display:none}
+nav a[aria-current]{color:#fff;border-color:#ff7a1f}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#tinh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:10px}
+#tinh button{display:flex;flex-wrap:wrap;gap:0 8px;padding:6px 8px;line-height:1.25}#tinh small{font-size:14px;font-weight:400;color:var(--soft)}
+#tinh [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#tinh [aria-pressed=true] small{color:inherit}
+.pvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}.pvs.n1{grid-template-columns:minmax(0,1fr)}
+.pv{display:block;text-align:left;padding:16px 18px 18px;background:var(--tint);border-color:transparent;font-weight:400}.pv:hover{border-color:var(--ink)}
+.pv b,.pv strong,.pv span{display:block}.pv b{font-size:17px}.pv strong{font-size:38px;line-height:1.15}.pv span{color:var(--soft);font-size:15px}.pv .go{color:var(--ink);font-weight:600;margin-top:10px}.pv i{display:block;height:8px;background:light-dark(#d5deed,#2b4068);margin-top:8px}.pv u{display:block;height:8px;background:#ff7a1f}
+#begin{background:light-dark(#ffe9da,#4a2a14);padding:14px 18px;border-radius:8px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}#begin p{margin:0;flex:1 1 260px}
+main>section{scroll-margin-top:600px}main{padding-block:8px 72px}section[hidden],[hidden]{display:none!important}
+#warn{background:light-dark(#ffe9da,#4a2a14);padding:10px 0;font-weight:600}
+select,input,textarea,button,.b{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--field);padding:8px 12px}
+select,input,textarea{width:100%}textarea{min-height:76px;resize:vertical;display:block}
+button,.b{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.p{background:var(--go);border-color:var(--go);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ff8a3c;outline-offset:2px}
+header select{width:auto;background:#1d3a6e;color:#fff;border-color:#5877ae;max-width:190px}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:22px}
+.k div{border-top:3px solid var(--ink);padding:10px 0 14px}.k b{display:block;font-size:38px;line-height:1.1}.k small{font-size:16px;font-weight:600;color:var(--soft)}.k span{color:var(--soft);font-size:15px}
+.k i,.t i{display:block;height:8px;background:var(--tint);margin-top:8px}.k u,.t u{display:block;height:8px;background:#ff7a1f;max-width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.row s{height:18px;background:var(--bar);display:block}.row b{text-align:right}
+.days{position:relative;display:flex;align-items:flex-end;gap:5px;height:190px;border-bottom:1px solid var(--line)}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}.days s{background:var(--bar);display:block;min-height:2px}.days .now s{background:#ff7a1f}
+.days em{position:absolute;left:0;right:0;border-top:2px dashed var(--soft);font-size:13px;font-style:normal;color:var(--soft);text-align:left;pointer-events:none}.lab{display:flex;gap:5px;font-size:13px;color:var(--soft);text-align:center}.lab span{flex:1}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--soft);font-weight:600}
+.f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}.f #q{grid-column:span 2}.f label,.g label,dialog label{font-size:14px;font-weight:600;display:block}
+.f:has(#fUt:not([hidden])){grid-template-columns:repeat(7,minmax(0,1fr))}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.chips button{flex:none}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#moreF{display:none}#fs{display:contents}
+.li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.li>a{flex:none;width:64px;background:var(--go);border-color:var(--go);color:#fff}
+.li>button{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) 8.5em 9em;gap:4px 18px;align-items:center;text-align:left;border:0;border-radius:0;background:none;padding:12px 4px;font-weight:400;font-size:15px}
+.li .ad{overflow-wrap:anywhere}.li:hover{background:var(--tint)}.li b{font-size:16px;overflow-wrap:anywhere}.li span{color:var(--soft)}.li .st{color:var(--ink);font-weight:600}.li .st.on{color:var(--hot)}.li .ph{color:var(--ink);font-weight:600}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+dialog{border:0;padding:0;width:min(620px,100%);max-width:100%;max-height:100%;background:var(--bg);color:var(--ink);border-radius:10px;overflow:auto}dialog::backdrop{background:#071022b0}
+dialog form{padding:20px}dialog h2{margin:0 0 4px;padding-right:56px;overflow-wrap:anywhere}#x{position:absolute;right:12px;top:12px;width:44px;padding:0;font-size:22px}
+.ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}.ss button{font-size:15px;padding:6px}.ss [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.h2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.soft{color:var(--soft)}#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100% - 32px)}#toast button{background:none;color:inherit;border:0;text-decoration:underline;padding:0 4px}
+#huong-dan{max-width:760px}#huong-dan li{margin:7px 0}a{color:var(--hot)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.k,.g{grid-template-columns:1fr 1fr}
+.f,.f:has(#fUt:not([hidden])){grid-template-columns:minmax(0,1fr) auto}.f #q{grid-column:auto}#moreF{display:block}#fs{display:none}#fs.open{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+.li>button{grid-template-columns:minmax(0,1fr) auto}.li b,.li .ad{grid-column:1/-1}.li .st{justify-self:end}
+.scroll .name{position:sticky;left:0;background:var(--bg);max-width:42vw;white-space:normal}}
+@media(max-width:640px){header .in{padding-block:10px}h1{font-size:19px;flex:1 1 100%}header label{flex:1}header select{flex:1;max-width:none}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--head);gap:0;padding-bottom:env(safe-area-inset-bottom)}nav a{flex:1 1 auto;white-space:normal;padding:7px 2px 6px;font-size:13px;line-height:1.2;text-align:center;border:0;border-top:4px solid transparent}nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+main>section{scroll-margin-top:600px}main{padding-bottom:110px}#toast{bottom:84px}#tinh{gap:5px;grid-template-columns:.9fr 1fr 1.12fr 1fr}#tinh button{flex-direction:column;font-size:13px;padding:5px 0}#tinh small{font-size:13px}
+.pvs{gap:10px}.pvs.n3{grid-template-columns:minmax(0,1fr)}.pv{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 14px 14px}.pv strong{font-size:28px;grid-area:1/2}.pv b{align-self:center}.pv span,.pv i{grid-column:1/-1}
+.k{gap:0 18px;margin-top:16px}.k b{font-size:30px}.ss{grid-template-columns:1fr 1fr}.days div:nth-child(-n+7),.lab span:nth-child(-n+7){display:none}th,td{padding:9px 6px}th{white-space:normal}dialog{margin:0;border-radius:0;height:100%;width:100%}}
+</style></head><body>
+<header><div class="in"><h1>Vận hành data khách hàng</h1><label>Tôi là <select id="me"></select></label><a class="hd" href="#huong-dan">Hướng dẫn</a>
+<nav aria-label="Các phần"><a href="#tong-quan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Tổng quan</a><a href="#theo-tinh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Theo tỉnh</a><a href="#khach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.500 2.500 3.500 5.500"/></svg>Khách hàng</a><a href="#doanh-nghiep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7.500 8h3M7.500 12h3M7.500 16h3M17 13v0M17 17v0"/></svg>Doanh nghiệp</a><a href="#giao-viec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v16H5zM9 3h6v4H9zM8.500 14l2.500 2.500 4.500-5"/></svg>Giao việc</a></nav></div></header>
+<div id="bar"><div class="in" id="tinh" role="group" aria-label="Chọn tỉnh"></div></div>
+<div id="warn" hidden><div class="in"></div></div>
+<main class="in">
+<p id="load">Đang tải danh sách khách...</p>
+<section id="tong-quan" hidden><div id="begin" hidden><p><b>Chưa chia khách cho ai.</b> Thêm tên nhân sự rồi giao lô đầu tiên, mỗi lô khoảng 50 khách.</p><a class="b p" href="#giao-viec">Bắt đầu chia lô</a></div>
+<div class="k" id="kpi"></div><div class="pvs" id="pvB"></div>
+<div class="two"><div><h2>Khách tiếp cận mới mỗi ngày</h2><div class="days" id="days"></div><div class="lab" id="lab"></div></div><div><h2>Trạng thái khách đã tiếp cận</h2><div id="stt"></div></div></div>
+<h2>Kết quả theo nhân sự</h2><div class="scroll" id="tNs"></div>
+<h2>Kết quả theo nhóm khách</h2><div class="scroll" id="tNg"></div></section>
+<section id="theo-tinh" hidden><h2 id="tpH"></h2><div class="scroll" id="tpS"></div>
+<div id="tpRb"><h2>Kết quả theo tỉnh</h2><div class="scroll" id="tpR"></div></div>
+<div class="two"><div><h2 id="tpAh"></h2><div id="tpA"></div></div><div><h2>Số khách theo nhóm</h2><div id="tpG"></div></div></div>
+<div id="tpTb"><h2>Kết quả theo khu vực</h2><p class="soft">Bấm tên khu vực để mở danh sách khách ở đó.</p><div class="scroll" id="tpT"></div></div>
+<h2>Kết quả theo nhân sự</h2><div class="scroll" id="tpN"></div></section>
+<section id="khach" hidden><div class="k" id="dnK" hidden></div><div class="f"><input id="q" type="search" placeholder="Tìm tên, SĐT, địa chỉ" aria-label="Tìm khách"><button id="moreF" aria-expanded="false" aria-controls="fs">Bộ lọc</button><div id="fs"><select id="fKv" aria-label="Khu vực"></select><select id="fNg" aria-label="Nhóm khách"></select><select id="fUt" aria-label="Mức ưu tiên" hidden></select><select id="fNs" aria-label="Người phụ trách"></select><select id="fLo" aria-label="Lô"></select></div></div>
+<div class="chips" id="chips"></div><p id="cnt" class="soft" role="status"></p><div id="list"></div><div class="act"><button id="more">Xem thêm 50 khách</button></div></section>
+<section id="giao-viec" hidden><p id="ro" hidden>Chỉ người quản lý trang mới chia lô và sửa danh sách nhân sự được.</p>
+<div id="ql"><h2>Nhân sự</h2><div class="act"><input id="nn" maxlength="30" placeholder="Tên nhân sự" aria-label="Tên nhân sự" style="flex:1 1 200px;width:auto;max-width:320px"><button class="p" id="add">Thêm</button></div>
+<div class="scroll" id="team"></div>
+<h2>Chia lô nhanh</h2><p class="soft">Mỗi lô tối đa khoảng 50 khách, đủ một ngày gọi. Lô có số bàn thì ít hơn vì trang chỉ hiện số di động. Trang lấy lần lượt các lô chưa giao, lô ưu tiên cao trước.</p>
+<div class="g"><label>Giao cho<select id="gN"></select></label><label>Nguồn khách<select id="gS"></select></label><label>Khu vực chính<select id="gK"></select></label><label>Số lô<input id="gC" type="number" min="1" max="60" value="5"></label><button class="p" id="give">Giao lô</button></div><p class="soft" id="gL"></p></div>
+<h2>Người không dùng trang này</h2><p class="soft">Tải phiếu Excel gửi cho nhân sự, họ điền rồi gửi lại. Bấm Nhập phiếu để đưa kết quả vào đây.</p><div class="act"><select id="eN" aria-label="Phiếu của ai" style="width:auto;flex:0 1 260px"></select><button id="exp">Tải phiếu Excel</button><button id="impB">Nhập phiếu</button><input id="imp" type="file" accept=".xlsx" hidden><button class="p" id="impOk" hidden></button></div>
+<h2>Các lô đã giao</h2><div class="scroll" id="lots"></div></section>
+<section id="huong-dan" hidden>
+<h2>Mỗi ngày làm gì</h2><ol><li>Chọn tên mình ở góc trên và chọn tỉnh ở hàng nút bên dưới, rồi mở <a href="#khach">Khách hàng</a> hoặc <a href="#doanh-nghiep">Doanh nghiệp</a>. Danh sách hiện các lô được giao, mỗi tab có khách đến hẹn riêng.</li><li>Xử lý nút <b>Đến hẹn</b> trước, sau đó tới <b>Chưa liên hệ</b>.</li><li>Bấm vào khách để gọi, mở Zalo hoặc xem bản đồ.</li><li>Gọi xong ghi ngay trạng thái và ghi chú. Khách hẹn lại phải có ngày hẹn.</li></ol>
+<h2>Ba câu cần hỏi</h2><ol><li>Anh/chị đang dùng mạng nào, có hay chập chờn không?</li><li>Khi nào hết hợp đồng? Ghi vào ô Hết hạn mạng cũ, trang sẽ nhắc trước 30 ngày.</li><li>Anh/chị có cần thêm camera hoặc truyền hình không?</li></ol>
+<h2>Chọn trạng thái</h2><ul><li><b>Đã gọi, Đã nhắn Zalo, Đã gặp:</b> đã liên hệ nhưng khách chưa trả lời rõ.</li><li><b>Quan tâm:</b> khách muốn nghe báo giá hoặc khảo sát.</li><li><b>Hẹn lại:</b> khách cho thời điểm liên hệ tiếp.</li><li><b>Có mạng khác:</b> khách còn hợp đồng, ghi tháng hết hạn.</li><li><b>Chốt đơn:</b> khách đã đồng ý lắp, không dùng cho khách mới hứa.</li><li><b>Từ chối:</b> không liên hệ lại. Trang sẽ ẩn nút gọi của khách này.</li></ul>
+<h2>Quy tắc với khách</h2><ul><li>Giới thiệu rõ tên và đơn vị khi mở đầu cuộc gọi.</li><li>Hỏi khách đồng ý trước khi gửi quảng cáo hoặc báo giá qua Zalo.</li><li>Không nhắn hàng loạt cùng một nội dung.</li><li>Không chép hay chuyển danh sách khách ra ngoài đội.</li></ul>
+<h2>Nguồn data</h2><p id="src"></p><p>Ở chung cư mới, trang không có số cư dân. Nhân sự gặp ban quản lý và để cư dân tự quét mã đăng ký.</p></section>
+</main>
+<dialog id="d"><form method="dialog" id="df"><button id="x" type="button" aria-label="Đóng">×</button><h2 id="dN"></h2><div id="dI" class="soft"></div><div class="act" id="dA"></div>
+<b>Trạng thái</b><div class="ss" id="dS"></div><label for="dG">Ghi chú</label><textarea id="dG" maxlength="400"></textarea>
+<div class="h2"><label>Ngày hẹn<input id="dH" type="date"></label><label>Hết hạn mạng cũ<input id="dE" type="date"></label></div><p id="dW" class="soft"></p>
+<div class="act"><button class="p" id="sv" type="button">Lưu</button><button id="sn" type="button">Lưu và mở khách tiếp</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script></body></html>
